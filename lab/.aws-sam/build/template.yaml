@@ -1,0 +1,44 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Serverless Resource Management Lab
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 15
+    MemorySize: 256
+    Architectures:
+    - arm64
+    Tracing: Active
+Resources:
+  FastFunc:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: FastFunc
+      Handler: app.handler
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            Path: /fast
+            Method: GET
+    Metadata:
+      SamResourceId: FastFunc
+  HeavyFunc:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: HeavyFunc
+      Handler: app.handler
+      Timeout: 30
+      MemorySize: 512
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            Path: /heavy
+            Method: GET
+    Metadata:
+      SamResourceId: HeavyFunc
+Outputs:
+  ApiUrl:
+    Value:
+      Fn::Sub: https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod

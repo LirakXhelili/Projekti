@@ -1,0 +1,14 @@
+version = 0.1
+[default]
+[default.deploy.parameters]
+stack_name = "serverless-resource-lab-dev"
+region = "eu-central-1"
+capabilities = "CAPABILITY_IAM"
+resolve_s3 = true
+s3_prefix = "serverless-resource-lab-dev"
+profile = "serverless-lab"
+confirm_changeset = true
+image_repositories = []
+
+[default.global.parameters]
+region = "eu-central-1"
